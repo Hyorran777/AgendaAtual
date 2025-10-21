@@ -26,6 +26,9 @@ def listar_contato(request):
                   {'contato': contato})
 
 
-
+def Excluir_Contato(request, id):
+    contato = Contato.objects.get(id=id)
+    contato.delete()
+    return render(request, 'core/listar_contato.html')
 
 
